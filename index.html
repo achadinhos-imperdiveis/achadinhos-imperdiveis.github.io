@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Achadinhos Imperdíveis</title>
+<title>Achadinhos de casa e cozinha do Mercado Livre | Achadinhos Imperdíveis</title>
+<meta name="description" content="Os achadinhos de casa e cozinha dos vídeos de @top.aachadinhos (TikTok) e @aachadinhos.imperdiveis (Instagram), com link de afiliado do Mercado Livre.">
 <meta name="claude:search" content="Página de links da bio do perfil Achadinhos Imperdíveis, no estilo Linktree. Mostra os produtos que aparecem nos vídeos, cada um com foto, nome e botão para comprar no Mercado Livre, mais um botão para ver todos os achadinhos. Visual rosa claro com logo em letra cursiva e corações.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -41,14 +42,12 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
 <svg width="30" height="16" viewBox="0 0 30 16"><path d="M8 15C2 10 1 7 2.5 4.5 4 2 7 2.5 8 5c1-2.5 4-3 5.5-.5C15 7 14 10 8 15z" fill="none" stroke="#d6336c" stroke-width="1.6"/><path d="M21 12c-4.5-3.6-5-6-4-7.8 1.1-1.8 3.3-1.4 4 .4.7-1.8 2.9-2.2 4-.4 1 1.8.5 4.2-4 7.8z" fill="#d6336c"/></svg>
 <b>Achadinhos</b><i>Imperdíveis</i>
 </div>
-<h1>@top.aachadinhos</h1>
-<p>Os produtos dos vídeos, todos num lugar só</p>
+<h1>Achadinhos de casa e cozinha</h1>
+<p>Os produtos dos nossos vídeos do TikTok e do Instagram, todos num lugar só</p>
 </header>
 
 <h2>Dos vídeos recentes</h2>
 <div id="lista"></div>
-
-<a class="btn all" href="https://meli.la/31gLctU">Ver todos os achadinhos no Mercado Livre</a>
 
 <footer>Links de afiliado: você paga o mesmo preço e ajuda o perfil a continuar.<br>Preços podem mudar, confira no Mercado Livre.</footer>
 </main>
@@ -70,11 +69,11 @@ const produtos = [
   {nome:"Aspirador WAP High Speed Plus 3 em 1", info:"Vertical e portátil, 1350W, filtro HEPA", tag:"Mais vendido", img:"img/aspirador-wap.jpg", link:"https://meli.la/31gLctU"}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("lista").innerHTML = produtos.map(p => `
+document.getElementById("lista").innerHTML = produtos.map((p, i) => `
 <article class="p">
   <img src="${esc(p.img)}" alt="${esc(p.nome)}">
   <div>
-    ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+    ${p.tag && (i === 0 || p.tag !== "Novo vídeo") ? `<span class="tag">${esc(p.tag)}</span>` : ""}
     <h3>${esc(p.nome)}</h3>
     <small>${esc(p.info)}</small>
     <a class="btn" href="${esc(p.link)}">Ver no Mercado Livre</a>
